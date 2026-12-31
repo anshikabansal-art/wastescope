@@ -1,0 +1,8 @@
+window_1: 2025-01..2025-09 (9 months)
+window_2: 2025-10..2026-07 (10 months)
+wards: 198
+top_quarter_share_spearman_r: 0.753125
+top_quarter_share_spearman_p: 1.710768e-37
+problem_type_same_label_share: 0.565657
+problem_type_shuffled_mean_share_1000: 0.332061
+problem_type_shuffled_sd_1000: 0.029597

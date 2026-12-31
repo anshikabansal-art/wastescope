@@ -1,0 +1,12 @@
+﻿wards_used_eligible_both: 193
+spearman_raw_a_vs_b: 0.763003
+spearman_rate_a_vs_b: 0.725178
+spearman_raw_vs_rate_a: 0.945561
+spearman_raw_vs_rate_b: 0.959680
+spearman_log_pop_vs_raw_a: 0.359823
+spearman_log_pop_vs_raw_b: 0.455787
+top_quarter_k: 48
+jaccard_top_quarter_raw_vs_rate_a: 0.627119
+jaccard_top_quarter_raw_vs_rate_b: 0.655172
+rank_change_ge_25_a: 34
+rank_change_ge_25_b: 28

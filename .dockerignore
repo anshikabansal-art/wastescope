@@ -1,0 +1,24 @@
+# Environment and credentials
+.env
+.env.*
+*.env
+
+# SQL dumps
+*.sql
+*.dump
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Python & Node caches
+__pycache__
+*.pyc
+*.pyo
+.git
+.pytest_cache
+node_modules
+dist
+build
+cache

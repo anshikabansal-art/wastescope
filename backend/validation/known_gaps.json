@@ -1,0 +1,84 @@
+{
+  "last_updated": "2026-10-14T20:30:00Z",
+  "boundary_specification": {
+    "delimitation": "BBMP 198-Ward Delimitation (2015 Notification)",
+    "source_file": "bbmp_198_wards_2015.kml",
+    "total_wards": 198,
+    "status": "Fully verified and synchronized across PostgreSQL, GeoJSON, and API"
+  },
+  "gaps": [
+    {
+      "id": "GAP-01",
+      "title": "Unmapped Grievances in Non-198 Localities",
+      "severity": "Medium",
+      "impacted_records": 5485,
+      "description": "5,485 citizen complaints in the Sahaaya grievance log belong to 'Someshwara' (4,718) and 'Subedarapalya' (767). Neither locality name exists in the official 198-ward (2015) delimitation followed by the boundary file (bbmp_198_wards_2015.kml). Because grievances in the database record only ward_name text and lack latitude/longitude coordinates, zone, or sub-division fields, assigning them to 198-ward polygons cannot be verified from on-disk data. Consequently, they are stored with ward_name_canonical = NULL to prevent arbitrary spatial attribution. Wards 3 (Atturu) and 65 (Kadu Malleshwar) have zero joined grievances in all 24 months; unmapped source locality names Someshwara (4,718 records) and Subedarapalya (767 records) cannot be determined from the data. The API returns has_grievance_data=false, null probability, and these wards are excluded from flagging (49 flagged of 196 eligible).",
+      "remediation": "Preserved in database for transparency; excluded from 198-ward aggregations until an official cross-delimitation spatial assignment is provided."
+    },
+    {
+      "id": "GAP-02",
+      "title": "Detector Lookalike Vulnerability, Likelihood-Ratio Evidence, & Integrated Secondary Veto Layer",
+      "severity": "Medium",
+      "impacted_records": "321 COCO images / 978 TACO test images (clustered into 50 unique base photos; 130 photos with Can across all splits)",
+      "description": "The YOLOv8 object detector is trained exclusively on 18 TACO litter classes with zero vehicle, pedestrian, or infrastructure awareness; it cannot recognize vehicles or street infrastructure directly because it was never trained on background negative classes. On clean COCO street scenes (car, truck, bus, motorcycle, bicycle, suitcase, chair with no litter), the model produced 432 false alarms at baseline (55.14% image FPR), primarily triggered by Can (129), Carton (114), and Plastic bag - wrapper (147). Metric distinction: strict class match (444 / 1,225 detections, 36.24%) is a classification metric evaluating category assignment; litter-hit matching (overlap with ANY labeled waste item at IoU >= 0.5: 960 / 1,225 detections, 78.37%) is the proper detection metric for this post-processing layer. Distribution analysis shows Carton false alarms completely overlap genuine litter across all confidence tiers (at conf >= 0.85, 3 FPs vs 3 litter hits, 50.0% share), confirming Carton cannot be accepted automatically and must route to needs_review. Temporal/spatial persistence across repeat scans is not implemented (detection_log stores API runs without field GPS/timestamps).",
+      "remediation": "Implemented an integrated 3-tier post-processing rejection/review layer and secondary stock COCO YOLOv8n veto in /api/detect ('accepted', 'needs_review', 'rejected'). Operational evidence is reported strictly as the ratio of accepted-detection rates, TACO litter images vs COCO non-litter street images; dataset-level and scene-type-confounded; rules were chosen on this data (development set); not a per-detection probability. Raw detector output triggers on 73.21% of TACO litter images vs 55.14% of clean COCO streets (ratio: 1.33: weak signal); pre-veto accept filtering triggers on 20.04% of TACO images vs 6.54% of COCO streets (ratio: 3.06 ~ 3.1). Post-veto accept filtering triggers on 15.34% of TACO images vs 2.18% of COCO streets (point ratio: 7.03; 95% Cluster-Bootstrap CI: [3.67, 20.04] resampling 50 base photos and 321 COCO images over 2,000 resamples; prior 4-class tier including Styrofoam had 17.18% vs 3.12% = 5.51, 95% CI: [3.16, 13.51]). TACO-vs-COCO scene-type caveat: TACO images feature close-up outdoor framing centered on litter targets, whereas COCO images represent wide-angle urban roadway infrastructure without litter; this cross-domain evaluation provides a stress-test upper bound rather than an identical physical environment. In production /api/detect, the secondary YOLOv8n model is loaded once at startup with fail-open fallback. Vehicle containment (containment >= 0.80, vehicle conf >= 0.40) marks candidates as 'rejected' (reason: 'vehicle_overlap', logged with veto class/conf, excluded from detections, counted in rejected_count). Person overlap (person conf >= 0.25) downgrades accepted candidates to 'needs_review' (reason: 'person_overlap', never deleted). Classes lacking robust empirical evidence (<10 hits, <5 photos, or <50% pooled precision: Styrofoam piece [40.0% precision], Aluminium foil, Pop tab, Straw, Lid, Plastic container, Other litter, Cigarette, Other plastic, Paper, Unlabeled litter) are demoted to needs_review. Development-set effective FPR (rules tuned on this set) is 2.18% (7 / 321 images; was 3.12% pre-Styrofoam demotion, 6.54% pre-veto, 55.14% baseline), with 0.00% detection rate loss on TACO positive control (716 / 978 images, 73.21%) and only 1 / 960 (0.10%) collateral litter hit loss. Operational role: The accept tier fires on only 150 / 978 (15.3%) of litter image files and 7 / 321 COCO images; the rest go to human review, so this is a triage aid and not an autonomous flagger. Veto computational cost: median 59 ms of 177 ms server time per image.",
+      "known_fragility": "Secondary YOLOv8n veto resolves vehicle false alarms (including clearing all 4 Carton false alarms on truck_fp.png) but exhibits domain limitations on Indian street vehicles (auto-rickshaws, customized carts, tractor trailers). Asymmetric routing ensures person overlap only downgrades to needs_review rather than deleting, preserving citizen-held waste reports while preventing pedestrian lookalikes from passing unflagged."
+    },
+    {
+      "id": "GAP-03",
+      "title": "Grievance Label Precision Awaiting Human Annotation",
+      "severity": "High",
+      "impacted_records": 200,
+      "description": "A seeded random sample of 200 grievances has been exported to backend/validation/label_sample.csv with blank classification columns (true_waste, lookalike, other, unclear). Label precision metric and Wilson 95% confidence interval will be computed upon human annotation.",
+      "remediation": "Dashboard surfaces 'Label Precision: Pending' badge; automated scoring script backend/validation/compute_label_precision.py is deployed and operational."
+    },
+    {
+      "id": "GAP-04",
+      "title": "October 2024 Administrative Complaint Surge",
+      "severity": "Medium",
+      "impacted_records": 198,
+      "description": "October 2024 shows an anomalous citywide surge in complaint filings affecting lag features for November 2024 and December 2024. A spike is observed in citizen filings across wards; possible administrative or seasonal factors are unverified against municipal field logs.",
+      "remediation": "Highlighted with amber data-quality badge in the UI history inspector with analytical caveats."
+    },
+    {
+      "id": "GAP-05",
+      "title": "Target Definition Sensitivity in Low-Baseline Wards",
+      "severity": "Low",
+      "impacted_records": 42,
+      "description": "Wards with low baseline complaint volume (<= 15 complaints/month) can trigger relative-surge criteria with as few as 5 to 8 incremental complaints. Zero-complaint wards represent no complaints recorded, not verified absence of solid waste.",
+      "remediation": "Low-baseline sensitivity badge and caveat explanation surfaced in ward details panel whenever 3-month average <= 15; zero-complaint wards explicitly documented as no complaints recorded."
+    },
+    {
+      "id": "GAP-06",
+      "title": "Low-Volume Denominator Volatility in Momentum Indicator",
+      "severity": "Low",
+      "impacted_records": 124,
+      "description": "The raw momentum indicator (garbage_complaints - garbage_complaints_3mo_avg) / NULLIF(garbage_complaints_3mo_avg, 0) produced runaway percentage spikes (up to +2600%) in wards with fractional rolling baselines (e.g. 1 complaint against a 0.33 average triggering +200% surge).",
+      "remediation": "Recomputed momentum_pct with a minimum baseline volume floor of 5 complaints/month: momentum_pct = (garbage_complaints - garbage_complaints_3mo_avg) / GREATEST(garbage_complaints_3mo_avg, 5). Enacted via Alembic migration 018 and synchronized in build_ward_monthly_features.py; reduced extreme >= 2.0 surge rows from 210 down to 86 genuine high-volume surges while suppressing fractional baseline noise."
+    },
+    {
+      "id": "GAP-07",
+      "title": "Coarse Gridded Population Density Noise in Small Wards",
+      "severity": "Low",
+      "impacted_records": 52,
+      "description": "Ward population and population density estimates were derived from the 1 km x 1 km UN-adjusted WorldPop 2020 raster (ind_pd_2020_1km_unadj.tif) using zonal averaging (all_touched=True), where population = round(mean_density x area_km2). Centroids and geodesic areas were calculated directly from the on-disk KML polygons (bbmp_198_wards_2015.kml); ward-polygon-to-name correctness was not independently verified against official municipal sources. Across the 198 wards, 37 wards show under 5,000 estimated residents, and 15 sprawling outer wards show over 150,000 residents, with a citywide total of 9,925,708. The underlying cause for these unusual population values is unverified, and the raster file is not on disk. Consequently, population density serves as an approximate modelled covariate with weak correlation to ward area (Pearson r = 0.264, Spearman rho = 0.174) and generates artificial per-capita complaint spikes (> 650 complaints / 1,000 residents) in undercounted wards.",
+      "remediation": "Documented as an observational covariate limitation with cause explicitly marked as unverified; surfaced caveat ('modelled estimate; unreliable for small wards') in UI ward panel next to population density; ward polygon verification and raster re-evaluation documented as future work; no model retraining or synthetic data alterations forced."
+    },
+    {
+      "id": "GAP-08",
+      "title": "Roboflow Pre-Squared Aspect Distortion & Non-Square Upload Disparity",
+      "severity": "Medium",
+      "impacted_records": "6,004 Roboflow TACO images / Real-world non-square user uploads",
+      "description": "The detector training dataset was sourced from Roboflow pre-squared exports at 416x416 pixels with no padding bars (both data/taco and data/taco_resplit exist, each containing exactly 6,004 images; sample border pixel variances: top=913.8, bottom=410.5, left=236.3, right=246.8; stretch vs centre-crop not determined without original uncropped images). In standard Ultralytics evaluation (LetterBox@640), pre-squared 416x416 images pad exactly 0 pixels on all sides (0.0 max absolute pixel difference between letterbox and stretch; bitwise identical was measured for cv2.resize vs LetterBox on 10 images, while production-equivalent stretch used PIL bilinear and gave 147 vs 150 accepted on the 978 TACO test images). Reported validation mAP50 = 0.178 (measured 0.1774-0.1775 on the 800-image valid split, not on the 978 test images) strictly reflects pre-squared geometry and does not measure performance on non-square camera photos. On natural citizen uploads (e.g., 1024x652, aspect ratio 1.571), letterbox inference pads 232 pixels of gray canvas, causing an aspect distortion mismatch against training representations; top detection confidence drops to 26.2%, producing 0 detections at the default 30% threshold. Stretching non-square inputs to 640x640 recovers genuine litter in user photos (raising top confidence from 26.2% to 82.6% on plastic bag wrappers and detecting 3 litter instances, though positive benefit evidence is limited to n = 2 user images of unconfirmed rights). However, on 321 unique COCO street images, at least one needs_review detection was triggered in 154 images (48.0%) with letterbox and 179 images (55.8%) with stretch, while accepted false alarms were 7/321 (2.18%) in both modes, showing substantial human review-tier burden under both preprocessing pipelines.",
+      "remediation": "Implemented ImageOps.exif_transpose in /api/detect to correct sideways phone captures (EXIF tags 6 and 8). Conservative letterbox inference is maintained in production to preserve specificity and avoid test benchmark regressions; dense roadside litter below 30% confidence routes to human review rather than risking automated false positives. Dataset expansion with more labelled data (non-square in-the-wild photos, hard negatives, and dense-scene boxes) is documented as the required architectural resolution."
+    },
+    {
+      "id": "GAP-09",
+      "title": "Locked-Test Skill Indistinguishable from Chance; No Demonstrated Advantage over a Simple Rule; Population Feature Implausibility",
+      "severity": "High",
+      "impacted_records": 198,
+      "description": "On the locked Oct-Nov 2024 test period (396 ward-months, 42 positives, base rate 0.1061), the frozen XGBoost tabular baseline achieves PR-AUC 0.1195, ROC-AUC 0.5400, and 13 true positives among the top 25% flagged (50 flagged per month x 2, expected TP under random flagging ~10.6). Ward-cluster bootstrap 95% CI spans chance: PR-AUC [0.0825, 0.1855], ROC-AUC [0.4519, 0.6358]. Within-month permutation test (5,000 permutations within month, seed 42) yields empirical p = 0.1964 for PR-AUC >= 0.1195 and p = 0.2492 for TP >= 13. The 5-seed spatial GNN baseline achieves PR-AUC 0.1134 +/- 0.0096, ROC-AUC 0.4524, and TP 9.0. Predictive skill above chance is not demonstrated on this locked test. In an exploratory 12-month rolling-origin backtest across M7-M18 (2023-10 to 2024-09, 2,372 rows, 525 positives) using frozen settings without tuning (a development-period check, not an independent test: the XGBoost settings are fixed values with no hyperparameter search, but the model family was chosen using CV folds covering months 13-18 and the features and target were developed on this period), the model achieved 195 true positives across 600 flagged ward-months versus 132.80 expected by chance (hit-count lift 1.468, 95% ward-cluster bootstrap CI [1.313, 1.634]), with true positives exceeding chance in 11 of 12 months (first half M7-M12: 78 vs 52.20; second half M13-M18: 117 vs 80.56) and 0 of 5,000 within-month permutations reaching 195 hits. However, a simple momentum rule (garbage_complaints / max(garbage_complaints_3mo_avg, 1)) performed about the same in the backtest (205 hits; model minus momentum = -10 hits, 95% CI [-31, 12]) and had a higher PR-AUC on the locked test (0.2045 vs model 0.1195, model minus momentum PR-AUC difference -0.085, 95% CI [-0.176, -0.008]; 18 hits vs 13, difference -5, 95% CI [-13, 3]), so an advantage of the ML model over a simple rule is not demonstrated (the momentum rule was defined before it was run, but after the locked test had been seen). Removing population_density (12-feature sensitivity variant) did not change results (203 hits in the backtest, 14 hits on the locked test; PR-AUC 0.3346 vs 0.3347 in the backtest). Furthermore, population_density is confirmed in training scripts (train_baseline_models.py) as a model feature, but underlying ward population figures from backend/data/ward_features.csv show extreme values (BTM Layout: 3,654; Gurappanapalya: 1,480; J P Nagar: 3,471; Padarayanapura: 16,443 on 0.318 km2; Atturu: 173,391 on 9.89 km2) whose real-world plausibility is not established.",
+      "remediation": "Documented as an observational limitation; collect more months of data before conducting a new locked test; keep the momentum rule as a reference baseline in any future evaluation; verify polygon delimitations and population raster disaggregation. No model retraining or fixes claimed."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+MONTHLY_ALERT_AND_SPIKE_TAG_COUNTS (2025-01 to 2026-07)
+month | alerting_wards | tagged_wards | city_wide
+2025-01 | 0 | 0 | false
+2025-02 | 4 | 0 | false
+2025-03 | 13 | 0 | false
+2025-04 | 3 | 0 | false
+2025-05 | 6 | 0 | false
+2025-06 | 47 | 2 | true
+2025-07 | 17 | 5 | false
+2025-08 | 34 | 18 | false
+2025-09 | 3 | 0 | false
+2025-10 | 2 | 0 | false
+2025-11 | 4 | 0 | false
+2025-12 | 9 | 4 | false
+2026-01 | 4 | 0 | false
+2026-02 | 19 | 0 | false
+2026-03 | 61 | 3 | true
+2026-04 | 19 | 3 | false
+2026-05 | 4 | 0 | false
+2026-06 | 2 | 1 | false
+2026-07 | 1 | 1 | false
+
+TAGGED_WARD_MONTHS (total=37)
+ward_id | ward_name | month | count | median
+50 | Benniganahalli | 2025-06 | 234 | 35
+48 | Muneshwara Nagar | 2025-06 | 109 | 8
+45 | Malleswaram | 2025-07 | 363 | 13
+35 | Aramane Nagara | 2025-07 | 344 | 12
+64 | Rajamahal Guttahalli | 2025-07 | 235 | 11
+36 | Mattikere | 2025-07 | 220 | 9
+66 | Subramanya Nagar | 2025-07 | 115 | 5
+76 | Gayithri Nagar | 2025-08 | 645 | 7
+120 | Cottonpete | 2025-08 | 628 | 8
+135 | Padarayanapura | 2025-08 | 497 | 2
+126 | Maruthi Mandir Ward | 2025-08 | 319 | 16
+95 | Subhash Nagar | 2025-08 | 279 | 1
+125 | Marenahalli | 2025-08 | 255 | 10
+74 | Shakthi Ganapathi Nagar | 2025-08 | 228 | 8
+75 | Shankar Matt | 2025-08 | 219 | 12
+106 | Dr. Raj Kumar Ward | 2025-08 | 242 | 28
+94 | Gandhinagar | 2025-08 | 205 | 12
+96 | Okalipuram | 2025-08 | 137 | 3
+127 | Mudalapalya | 2025-08 | 134 | 6
+104 | Govindaraja Nagar | 2025-08 | 134 | 8
+67 | Nagapura | 2025-08 | 137 | 17
+141 | Azad Nagar | 2025-08 | 115 | 13
+43 | Nandini Layout | 2025-08 | 108 | 20
+128 | Nagarabhavi | 2025-08 | 105 | 11
+139 | K R Market | 2025-08 | 108 | 21
+97 | Dayananda Nagar | 2025-12 | 313 | 4
+96 | Okalipuram | 2025-12 | 248 | 6
+95 | Subhash Nagar | 2025-12 | 214 | 3
+76 | Gayithri Nagar | 2025-12 | 124 | 8
+9 | Vidyaranyapura | 2026-03 | 465 | 79
+171 | Gurappanapalya | 2026-03 | 197 | 16
+87 | HAL Airport | 2026-03 | 185 | 25
+50 | Benniganahalli | 2026-04 | 599 | 58
+171 | Gurappanapalya | 2026-04 | 208 | 18
+86 | Marathahalli | 2026-04 | 127 | 23
+109 | Chickpete | 2026-06 | 345 | 67
+50 | Benniganahalli | 2026-07 | 1182 | 66
+
+EMAIL_2026-07
+subject: [TEST] WasteScope alert: 1 ward, Jul 2026
+body_chars: 228
+body_lines: 4
+body_start
+TEST ONLY, not an official notice.
+Complaints jumped this month: Ward 50 Benniganahalli (+938: dump +951, vacant site +3)*.
+Advisory only. Please check on site.
+* Unusually large (over 5x its usual level): check the source data.
+body_end
+
+EMAIL_2025-08
+subject: [TEST] WasteScope alert: 34 wards, Aug 2025
+body_chars: 382
+body_lines: 4
+body_start
+TEST ONLY, not an official notice.
+Complaints jumped this month: Ward 76 Gayithri Nagar (+619: sweeping +281, dump +199)*, Ward 120 Cottonpete (+595: dustbin +386, sweeping +104)*, Ward 135 Padarayanapura (+492: vehicle not arrived +376, dump +98)* (+31 more on the dashboard).
+Advisory only. Please check on site.
+* Unusually large (over 5x its usual level): check the source data.
+body_end

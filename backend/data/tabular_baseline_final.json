@@ -1,0 +1,262 @@
+{
+  "pipeline_description": "Expanding-Window Time-Series Cross-Validation Tabular Baseline",
+  "target_version": "is_blackspot_next_month_v2",
+  "target_definition": "garbage_complaints_next_month >= 1.5 * garbage_complaints_3mo_avg AND diff >= 5",
+  "data_summary": {
+    "total_valid_rows": 3956,
+    "training_period": "Apr 2023 - Sep 2024 (18 months)",
+    "training_rows": 3560,
+    "training_positives": 765,
+    "untouched_test_period": "Oct 2024 - Nov 2024 (2 months)",
+    "test_rows": 396,
+    "test_positives": 42
+  },
+  "features": [
+    "population_density",
+    "road_density_km_per_km2",
+    "commercial_poi_density_per_km2",
+    "waste_facility_density_per_km2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "garbage_complaints",
+    "garbage_complaints_prev_month",
+    "garbage_complaints_3mo_avg",
+    "total_complaints",
+    "resolution_rate",
+    "monthly_rainfall_mm",
+    "monthly_avg_temp_c"
+  ],
+  "step_1_time_series_cv_folds": [
+    {
+      "fold": 1,
+      "train_months": "M1-M12 (2023-04 to 2024-03)",
+      "train_rows": 2372,
+      "train_positives": 446,
+      "val_months": "M13-M14 (2024-04 to 2024-05)",
+      "val_rows": 396,
+      "val_positives": 117,
+      "val_baseline_random_pr_auc": 0.29545454545454547
+    },
+    {
+      "fold": 2,
+      "train_months": "M1-M14 (2023-04 to 2024-05)",
+      "train_rows": 2768,
+      "train_positives": 563,
+      "val_months": "M15-M16 (2024-06 to 2024-07)",
+      "val_rows": 396,
+      "val_positives": 98,
+      "val_baseline_random_pr_auc": 0.2474747474747475
+    },
+    {
+      "fold": 3,
+      "train_months": "M1-M16 (2023-04 to 2024-07)",
+      "train_rows": 3164,
+      "train_positives": 661,
+      "val_months": "M17-M18 (2024-08 to 2024-09)",
+      "val_rows": 396,
+      "val_positives": 104,
+      "val_baseline_random_pr_auc": 0.26262626262626265
+    }
+  ],
+  "step_2_and_3_cv_evaluation": {
+    "models_evaluated": [
+      "Random Forest",
+      "XGBoost",
+      "Ensemble"
+    ],
+    "imbalance_handling": {
+      "Random Forest": "class_weight='balanced'",
+      "XGBoost": "scale_pos_weight recomputed per fold"
+    },
+    "summary_across_folds": {
+      "Random Forest": {
+        "pr_auc_per_fold": [
+          0.37689692005789055,
+          0.3244780633953437,
+          0.25041559422799003
+        ],
+        "pr_auc_mean": 0.31726352589374146,
+        "pr_auc_std": 0.05188717638263417,
+        "roc_auc_per_fold": [
+          0.6119995098489722,
+          0.602280509519244,
+          0.4747102212855637
+        ],
+        "roc_auc_mean": 0.5629967468845933,
+        "roc_auc_std": 0.06255396440201794
+      },
+      "XGBoost": {
+        "pr_auc_per_fold": [
+          0.37247263164398725,
+          0.32958053325783143,
+          0.2930863227983236
+        ],
+        "pr_auc_mean": 0.33171316256671407,
+        "pr_auc_std": 0.03244438923102733,
+        "roc_auc_per_fold": [
+          0.5914897527800753,
+          0.6238186549787701,
+          0.5651014225500527
+        ],
+        "roc_auc_mean": 0.5934699434362994,
+        "roc_auc_std": 0.024012069358251953
+      },
+      "Ensemble": {
+        "pr_auc_per_fold": [
+          0.3784594445871201,
+          0.33976653513676836,
+          0.27120675830968205
+        ],
+        "pr_auc_mean": 0.32981091267785684,
+        "pr_auc_std": 0.044348021318806136,
+        "roc_auc_per_fold": [
+          0.6058879392212725,
+          0.6239213806327901,
+          0.5125131717597471
+        ],
+        "roc_auc_mean": 0.5807741638712699,
+        "roc_auc_std": 0.04882604179003042
+      }
+    },
+    "ensemble_comparison": {
+      "ensemble_mean_pr_auc": 0.32981091267785684,
+      "xgboost_mean_pr_auc": 0.33171316256671407,
+      "random_forest_mean_pr_auc": 0.31726352589374146,
+      "ensemble_diff_vs_xgboost": -0.0019022498888572326,
+      "xgboost_pr_auc_std": 0.03244438923102733,
+      "improvement_larger_than_std_dev": false,
+      "conclusion": "Ensemble (0.3298) does not outperform XGBoost (0.3317). XGBoost selected as baseline model."
+    }
+  },
+  "step_4_probability_calibration": {
+    "calibrator_type": "IsotonicRegression",
+    "calibration_check_uncalibrated": [
+      {
+        "bin": "[0.0, 0.2]",
+        "sample_count": 539,
+        "mean_predicted_probability": 0.09509141743183136,
+        "observed_frequency": 0.2189239332096475,
+        "calibration_error": 0.12383251577781615
+      },
+      {
+        "bin": "[0.2, 0.4]",
+        "sample_count": 315,
+        "mean_predicted_probability": 0.2863527238368988,
+        "observed_frequency": 0.2857142857142857,
+        "calibration_error": 0.0006384381226131053
+      },
+      {
+        "bin": "[0.4, 0.6]",
+        "sample_count": 172,
+        "mean_predicted_probability": 0.48996397852897644,
+        "observed_frequency": 0.29069767441860467,
+        "calibration_error": 0.19926630411037177
+      },
+      {
+        "bin": "[0.6, 0.8]",
+        "sample_count": 117,
+        "mean_predicted_probability": 0.6950883269309998,
+        "observed_frequency": 0.39316239316239315,
+        "calibration_error": 0.3019259337686066
+      },
+      {
+        "bin": "[0.8, 1.0]",
+        "sample_count": 45,
+        "mean_predicted_probability": 0.8609467148780823,
+        "observed_frequency": 0.3333333333333333,
+        "calibration_error": 0.527613381544749
+      }
+    ],
+    "calibration_check_calibrated": [
+      {
+        "bin": "[0.0, 0.2]",
+        "sample_count": 124,
+        "mean_predicted_probability": 0.12096773833036423,
+        "observed_frequency": 0.12096774193548387,
+        "calibration_error": 3.6051196472541847e-09
+      },
+      {
+        "bin": "[0.2, 0.4]",
+        "sample_count": 958,
+        "mean_predicted_probability": 0.27181634306907654,
+        "observed_frequency": 0.27139874739039666,
+        "calibration_error": 0.0004175956786798829
+      },
+      {
+        "bin": "[0.4, 0.6]",
+        "sample_count": 106,
+        "mean_predicted_probability": 0.4113207161426544,
+        "observed_frequency": 0.41509433962264153,
+        "calibration_error": 0.0037736234799871093
+      },
+      {
+        "bin": "[0.6, 0.8]",
+        "sample_count": 0,
+        "mean_predicted_probability": 0.7000000000000001,
+        "observed_frequency": 0.0,
+        "calibration_error": 0.7000000000000001
+      },
+      {
+        "bin": "[0.8, 1.0]",
+        "sample_count": 0,
+        "mean_predicted_probability": 0.9,
+        "observed_frequency": 0.0,
+        "calibration_error": 0.9
+      }
+    ],
+    "cv_derived_optimal_f1_threshold": 0.2222222238779068,
+    "cv_max_f1_score": 0.4426588750913076
+  },
+  "step_5_untouched_test_evaluation": {
+    "selected_model": "XGBoost",
+    "test_period": "Oct 2024 - Nov 2024",
+    "test_rows": 396,
+    "test_positives": 42,
+    "test_metrics": {
+      "pr_auc": 0.1194571000970776,
+      "roc_auc": 0.539951573849879,
+      "accuracy": 0.7070707070707071,
+      "precision": 0.13,
+      "recall": 0.30952380952380953,
+      "f1_score": 0.18309859154929578,
+      "confusion_matrix": [
+        [
+          267,
+          87
+        ],
+        [
+          29,
+          13
+        ]
+      ],
+      "tp": 13,
+      "fp": 87,
+      "fn": 29,
+      "tn": 267
+    },
+    "feature_importances": {
+      "garbage_complaints": 0.1383778154850006,
+      "monthly_rainfall_mm": 0.1318858563899994,
+      "monthly_avg_temp_c": 0.09809888154268265,
+      "garbage_complaints_3mo_avg": 0.07685857266187668,
+      "commercial_poi_density_per_km2": 0.07093551754951477,
+      "total_complaints": 0.06598758697509766,
+      "ndvi_mean": 0.06472697108983994,
+      "population_density": 0.0632045716047287,
+      "ndbi_mean": 0.060649532824754715,
+      "resolution_rate": 0.06031927838921547,
+      "waste_facility_density_per_km2": 0.059947192668914795,
+      "road_density_km_per_km2": 0.05704647675156593,
+      "garbage_complaints_prev_month": 0.05196182802319527
+    }
+  },
+  "gnn_target_benchmark": {
+    "metric_to_beat": "PR-AUC",
+    "cv_mean_pr_auc_target": 0.33171316256671407,
+    "cv_pr_auc_std": 0.03244438923102733,
+    "test_pr_auc_target": 0.1194571000970776,
+    "test_roc_auc_target": 0.539951573849879,
+    "test_f1_target": 0.18309859154929578
+  },
+  "reconciliation_note": "Reconciled on 2026-08-18: Verified 100% byte-identical deterministic XGBoost training (random_state=42) and evaluation."
+}

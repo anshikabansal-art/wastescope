@@ -1,0 +1,245 @@
+{
+  "model_name": "HybridRoadGNNClassifier",
+  "parameters": {
+    "total_trainable": 7649,
+    "gnn_params": 2784,
+    "mlp_params": 4865
+  },
+  "training_recipe": {
+    "learning_rate": 0.0005,
+    "epochs": 15,
+    "cv_optimal_epochs_per_fold": [
+      18,
+      25,
+      1
+    ],
+    "cv_mean_optimal_epoch": 14.666666666666666,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "loss_function": "BCEWithLogitsLoss (pos_weight=3.6536)",
+    "decision_rule": "Period-Relative (Top 25% per month)",
+    "determinism_enforced": true
+  },
+  "cv_epoch_derivation_step_1": {
+    "description": "3-fold expanding-window CV re-derivation of optimal epoch count under full determinism",
+    "folds": [
+      {
+        "fold": 1,
+        "best_epoch": 18,
+        "best_val_pr_auc": 0.4203496709951743,
+        "best_val_roc_auc": 0.6468461844805931
+      },
+      {
+        "fold": 2,
+        "best_epoch": 25,
+        "best_val_pr_auc": 0.29224079836415884,
+        "best_val_roc_auc": 0.5000684837693467
+      },
+      {
+        "fold": 3,
+        "best_epoch": 1,
+        "best_val_pr_auc": 0.31713506692317966,
+        "best_val_roc_auc": 0.5699749736564805
+      }
+    ],
+    "mean_optimal_epoch": 14.666666666666666,
+    "rounded_target_epochs": 15
+  },
+  "multi_seed_test_distribution": {
+    "seeds_evaluated": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "individual_seed_results": [
+      {
+        "seed": 1,
+        "pr_auc": 0.10869358867584739,
+        "roc_auc": 0.44195587839655637,
+        "accuracy": 0.6818181818181818,
+        "precision": 0.08,
+        "recall": 0.19047619047619047,
+        "f1_score": 0.11267605633802817,
+        "confusion_matrix": [
+          [
+            262,
+            92
+          ],
+          [
+            34,
+            8
+          ]
+        ],
+        "tp": 8,
+        "fp": 92,
+        "fn": 34,
+        "tn": 262
+      },
+      {
+        "seed": 2,
+        "pr_auc": 0.11176430557162839,
+        "roc_auc": 0.46798493408662906,
+        "accuracy": 0.696969696969697,
+        "precision": 0.11,
+        "recall": 0.2619047619047619,
+        "f1_score": 0.15492957746478872,
+        "confusion_matrix": [
+          [
+            265,
+            89
+          ],
+          [
+            31,
+            11
+          ]
+        ],
+        "tp": 11,
+        "fp": 89,
+        "fn": 31,
+        "tn": 265
+      },
+      {
+        "seed": 3,
+        "pr_auc": 0.12894754397071329,
+        "roc_auc": 0.47329835889157923,
+        "accuracy": 0.6919191919191919,
+        "precision": 0.1,
+        "recall": 0.23809523809523808,
+        "f1_score": 0.14084507042253522,
+        "confusion_matrix": [
+          [
+            264,
+            90
+          ],
+          [
+            32,
+            10
+          ]
+        ],
+        "tp": 10,
+        "fp": 90,
+        "fn": 32,
+        "tn": 264
+      },
+      {
+        "seed": 4,
+        "pr_auc": 0.11734983285047405,
+        "roc_auc": 0.4429647565240786,
+        "accuracy": 0.6818181818181818,
+        "precision": 0.08,
+        "recall": 0.19047619047619047,
+        "f1_score": 0.11267605633802817,
+        "confusion_matrix": [
+          [
+            262,
+            92
+          ],
+          [
+            34,
+            8
+          ]
+        ],
+        "tp": 8,
+        "fp": 92,
+        "fn": 34,
+        "tn": 262
+      },
+      {
+        "seed": 5,
+        "pr_auc": 0.10005213868334262,
+        "roc_auc": 0.43590260963142313,
+        "accuracy": 0.6818181818181818,
+        "precision": 0.08,
+        "recall": 0.19047619047619047,
+        "f1_score": 0.11267605633802817,
+        "confusion_matrix": [
+          [
+            262,
+            92
+          ],
+          [
+            34,
+            8
+          ]
+        ],
+        "tp": 8,
+        "fp": 92,
+        "fn": 34,
+        "tn": 262
+      }
+    ],
+    "summary_across_seeds": {
+      "tp_mean": 9.0,
+      "tp_std": 1.2649110640673518,
+      "tp_range": [
+        8,
+        11
+      ],
+      "pr_auc_mean": 0.11336148195040115,
+      "pr_auc_std": 0.009594905840195192,
+      "pr_auc_range": [
+        0.10005213868334262,
+        0.12894754397071329
+      ],
+      "roc_auc_mean": 0.45242130750605336,
+      "roc_auc_std": 0.015165069662137385,
+      "roc_auc_range": [
+        0.43590260963142313,
+        0.47329835889157923
+      ],
+      "precision_mean": 0.09000000000000001,
+      "precision_std": 0.012649110640673518,
+      "precision_range": [
+        0.08,
+        0.11
+      ],
+      "recall_mean": 0.21428571428571427,
+      "recall_std": 0.030116930096841712,
+      "recall_range": [
+        0.19047619047619047,
+        0.2619047619047619
+      ],
+      "f1_score_mean": 0.1267605633802817,
+      "f1_score_std": 0.017815648789681008,
+      "f1_score_range": [
+        0.11267605633802817,
+        0.15492957746478872
+      ]
+    }
+  },
+  "comparison_vs_tabular_xgboost": {
+    "tabular_xgboost_deterministic_baseline": {
+      "pr_auc": 0.1194571000970776,
+      "roc_auc": 0.539951573849879,
+      "accuracy": 0.7070707070707071,
+      "precision": 0.13,
+      "recall": 0.30952380952380953,
+      "f1_score": 0.18309859154929578,
+      "confusion_matrix": [
+        [
+          267,
+          87
+        ],
+        [
+          29,
+          13
+        ]
+      ],
+      "tp": 13,
+      "fp": 87,
+      "fn": 29,
+      "tn": 267
+    },
+    "gnn_mean_vs_xgb_diff": {
+      "pr_auc_diff": -0.00609561814667646,
+      "f1_score_diff": -0.05633802816901409,
+      "tp_diff": -4.0
+    },
+    "conclusion_holds": true,
+    "verdict": "WORSE / UNSTABLE: GNN mean PR-AUC (0.1134) is lower than XGBoost (0.1195), and GNN mean F1-score (0.1268) and mean TP (9.0) remain WORSE than XGBoost (F1 0.1831, 13 TP). The conclusion that XGBoost outperforms GNN still holds with the re-derived 15-epoch count.",
+    "architecture_limitation_note": "SEED SENSITIVITY FINDING: GNN test performance fluctuates between 8 TP and 11 TP (F1 0.1127 to 0.1549) across 5 random seeds due to weight initialization variance on small graph dataset. XGBoost is deterministic and superior in PR-AUC, F1, and stability."
+  },
+  "reconciliation_note": "Reconciled on 2026-08-18: Re-derived CV-optimal epoch count (15 epochs) under full determinism, evaluated 5-seed distribution, and confirmed XGBoost reproducibility standard."
+}

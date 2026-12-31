@@ -1,0 +1,286 @@
+{
+  "description": "Pre-registered naive baselines (B1 persistence, B2 momentum, B3 chance) and sensitivity variant (12 features)",
+  "reference_note": "Baselines added after the locked evaluation; formulas fixed before running; no tuning. Primary claim stays Part B; Part C is descriptive.",
+  "rolling_origin_eval_M7_M18": {
+    "Primary_Model_XGB_13feat": {
+      "name": "XGBoost (13 features, frozen)",
+      "rows": 2372,
+      "positives": 525,
+      "base_rate": 0.22133220910623946,
+      "flagged": 600,
+      "tp": 195,
+      "expected_tp": 132.79932546374368,
+      "tp_rate_among_flagged": 0.325,
+      "tp_lift": 1.4683809523809523,
+      "pr_auc": 0.334749959671777,
+      "lift": 1.5124321987456286,
+      "roc_auc": 0.6445685410060071,
+      "paired_diff_vs_model": null
+    },
+    "B1_Persistence": {
+      "name": "B1 Persistence (garbage_complaints)",
+      "rows": 2372,
+      "positives": 525,
+      "base_rate": 0.22133220910623946,
+      "flagged": 600,
+      "tp": 157,
+      "expected_tp": 132.79932546374368,
+      "tp_rate_among_flagged": 0.26166666666666666,
+      "tp_lift": 1.1822349206349205,
+      "pr_auc": 0.2690888486105649,
+      "lift": 1.2157690455319239,
+      "roc_auc": 0.5999845308995282,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.06566111106121209,
+        "diff_pr_auc_ci_95": [
+          0.03527554913588213,
+          0.0967392110119625
+        ],
+        "diff_lift": 0.29666315321370473,
+        "diff_lift_ci_95": [
+          0.1600308518350889,
+          0.4361193479310389
+        ],
+        "diff_tp": 38,
+        "diff_tp_ci_95": [
+          0.0,
+          77.0
+        ]
+      }
+    },
+    "B2_Momentum": {
+      "name": "B2 Momentum (complaints / max(3mo_avg, 1))",
+      "rows": 2372,
+      "positives": 525,
+      "base_rate": 0.22133220910623946,
+      "flagged": 600,
+      "tp": 205,
+      "expected_tp": 132.79932546374368,
+      "tp_rate_among_flagged": 0.3416666666666667,
+      "tp_lift": 1.5436825396825395,
+      "pr_auc": 0.3202879334729149,
+      "lift": 1.4470913870433413,
+      "roc_auc": 0.6552896589063346,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.01446202619886211,
+        "diff_pr_auc_ci_95": [
+          -0.013220411399129604,
+          0.04120849812777597
+        ],
+        "diff_lift": 0.06534081170228734,
+        "diff_lift_ci_95": [
+          -0.05888415367785119,
+          0.1893353650220328
+        ],
+        "diff_tp": -10,
+        "diff_tp_ci_95": [
+          -31.0,
+          12.0
+        ]
+      }
+    },
+    "B3_Chance": {
+      "name": "B3 Chance (analytic expectation)",
+      "rows": 2372,
+      "positives": 525,
+      "base_rate": 0.22133220910623946,
+      "flagged": 600,
+      "tp": 132.79932546374368,
+      "expected_tp": 132.79932546374368,
+      "tp_rate_among_flagged": 0.22133220910623946,
+      "tp_lift": 1.0,
+      "pr_auc": 0.22133220910623946,
+      "lift": 1.0,
+      "roc_auc": 0.5,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.11341775056553755,
+        "diff_pr_auc_ci_95": [
+          0.08397122956031208,
+          0.14684777161247703
+        ],
+        "diff_lift": 0.5124321987456286,
+        "diff_lift_ci_95": [
+          0.38531791471796006,
+          0.6678568657803927
+        ],
+        "diff_tp": 62.200674536256315,
+        "diff_tp_ci_95": [
+          41.083012238090376,
+          83.44932439373056
+        ]
+      }
+    },
+    "Sensitivity_12feat_no_pop_density": {
+      "name": "Sensitivity: XGBoost (12 feat, no pop density)",
+      "rows": 2372,
+      "positives": 525,
+      "base_rate": 0.22133220910623946,
+      "flagged": 600,
+      "tp": 203,
+      "expected_tp": 132.79932546374368,
+      "tp_rate_among_flagged": 0.3383333333333333,
+      "tp_lift": 1.528622222222222,
+      "pr_auc": 0.33455904181856544,
+      "lift": 1.5115696137021661,
+      "roc_auc": 0.6439858715549024,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.00019091785321156962,
+        "diff_pr_auc_ci_95": [
+          -0.01227998418735936,
+          0.01175772149073544
+        ],
+        "diff_lift": 0.0008625850434624827,
+        "diff_lift_ci_95": [
+          -0.05515378035502093,
+          0.05297986532873873
+        ],
+        "diff_tp": -8,
+        "diff_tp_ci_95": [
+          -22.0,
+          7.0
+        ]
+      }
+    }
+  },
+  "locked_test_reference_eval_M19_M20": {
+    "Primary_Model_XGB_13feat": {
+      "name": "XGBoost (13 features, frozen)",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "flagged": 100,
+      "tp": 13,
+      "expected_tp": 10.606060606060607,
+      "tp_rate_among_flagged": 0.13,
+      "tp_lift": 1.2257142857142855,
+      "pr_auc": 0.1194571000970776,
+      "lift": 1.1263098009153032,
+      "roc_auc": 0.539951573849879,
+      "paired_diff_vs_model": null
+    },
+    "B1_Persistence": {
+      "name": "B1 Persistence (garbage_complaints)",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "flagged": 100,
+      "tp": 10,
+      "expected_tp": 10.606060606060607,
+      "tp_rate_among_flagged": 0.1,
+      "tp_lift": 0.9428571428571427,
+      "pr_auc": 0.11153821682313629,
+      "lift": 1.0516460443324278,
+      "roc_auc": 0.505380683346785,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.007918883273941316,
+        "diff_pr_auc_ci_95": [
+          -0.049140471282581075,
+          0.06174942993030187
+        ],
+        "diff_lift": 0.07466375658287538,
+        "diff_lift_ci_95": [
+          -0.4754029119220699,
+          0.6020683772082001
+        ],
+        "diff_tp": 3,
+        "diff_tp_ci_95": [
+          -5.0,
+          11.0
+        ]
+      }
+    },
+    "B2_Momentum": {
+      "name": "B2 Momentum (complaints / max(3mo_avg, 1))",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "flagged": 100,
+      "tp": 18,
+      "expected_tp": 10.606060606060607,
+      "tp_rate_among_flagged": 0.18,
+      "tp_lift": 1.6971428571428568,
+      "pr_auc": 0.2044887603678322,
+      "lift": 1.928036883468132,
+      "roc_auc": 0.6965967177831585,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": -0.0850316602707546,
+        "diff_pr_auc_ci_95": [
+          -0.17602615651558093,
+          -0.00826283010662545
+        ],
+        "diff_lift": -0.8017270825528289,
+        "diff_lift_ci_95": [
+          -1.7297710262057668,
+          -0.07783190414206277
+        ],
+        "diff_tp": -5,
+        "diff_tp_ci_95": [
+          -13.0,
+          3.0
+        ]
+      }
+    },
+    "B3_Chance": {
+      "name": "B3 Chance (analytic expectation)",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "flagged": 100,
+      "tp": 10.606060606060607,
+      "expected_tp": 10.606060606060607,
+      "tp_rate_among_flagged": 0.10606060606060608,
+      "tp_lift": 1.0,
+      "pr_auc": 0.10606060606060606,
+      "lift": 1.0,
+      "roc_auc": 0.5,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.013396494036471543,
+        "diff_pr_auc_ci_95": [
+          -0.008091412271626882,
+          0.06944982045577262
+        ],
+        "diff_lift": 0.1263098009153032,
+        "diff_lift_ci_95": [
+          -0.07598002542707322,
+          0.6991213040667784
+        ],
+        "diff_tp": 2.3939393939393927,
+        "diff_tp_ci_95": [
+          -2.778282828282827,
+          8.182070707070705
+        ]
+      }
+    },
+    "Sensitivity_12feat_no_pop_density": {
+      "name": "Sensitivity: XGBoost (12 feat, no pop density)",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "flagged": 100,
+      "tp": 14,
+      "expected_tp": 10.606060606060607,
+      "tp_rate_among_flagged": 0.14,
+      "tp_lift": 1.3199999999999998,
+      "pr_auc": 0.11904523375261428,
+      "lift": 1.122426489667506,
+      "roc_auc": 0.5316115146623621,
+      "paired_diff_vs_model": {
+        "diff_pr_auc": 0.0004118663444633297,
+        "diff_pr_auc_ci_95": [
+          -0.043931357209288445,
+          0.03007518109909327
+        ],
+        "diff_lift": 0.003883311247797172,
+        "diff_lift_ci_95": [
+          -0.43502551584406374,
+          0.29458872051140095
+        ],
+        "diff_tp": -1,
+        "diff_tp_ci_95": [
+          -7.0,
+          5.0
+        ]
+      }
+    }
+  }
+}

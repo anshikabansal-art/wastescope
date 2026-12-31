@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "labeled_count": 0,
+  "total_sample": 200,
+  "precision": null,
+  "ci_lower": null,
+  "ci_upper": null,
+  "breakdown": {
+    "true_waste": 0,
+    "lookalike": 0,
+    "other": 0,
+    "unclear": 0
+  },
+  "message": "Annotation pending: 0 of 200 sample grievances labeled by human annotator."
+}

@@ -1,0 +1,228 @@
+{
+  "description": "Base rate of is_blackspot_next_month_v2 by month across all 20 valid months M1-M20",
+  "total_valid_rows": 3956,
+  "total_positives": 807,
+  "overall_base_rate": 0.2039939332659252,
+  "months": [
+    {
+      "month_index": 1,
+      "month_label": "M1",
+      "year_month": "2023-04",
+      "year": 2023,
+      "month": 4,
+      "rows": 198,
+      "positives": 37,
+      "base_rate": 0.18686868686868688,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 2,
+      "month_label": "M2",
+      "year_month": "2023-05",
+      "year": 2023,
+      "month": 5,
+      "rows": 198,
+      "positives": 56,
+      "base_rate": 0.2828282828282828,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 3,
+      "month_label": "M3",
+      "year_month": "2023-06",
+      "year": 2023,
+      "month": 6,
+      "rows": 198,
+      "positives": 58,
+      "base_rate": 0.29292929292929293,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 4,
+      "month_label": "M4",
+      "year_month": "2023-07",
+      "year": 2023,
+      "month": 7,
+      "rows": 198,
+      "positives": 47,
+      "base_rate": 0.23737373737373738,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 5,
+      "month_label": "M5",
+      "year_month": "2023-08",
+      "year": 2023,
+      "month": 8,
+      "rows": 198,
+      "positives": 17,
+      "base_rate": 0.08585858585858586,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 6,
+      "month_label": "M6",
+      "year_month": "2023-09",
+      "year": 2023,
+      "month": 9,
+      "rows": 198,
+      "positives": 25,
+      "base_rate": 0.12626262626262627,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 7,
+      "month_label": "M7",
+      "year_month": "2023-10",
+      "year": 2023,
+      "month": 10,
+      "rows": 198,
+      "positives": 14,
+      "base_rate": 0.0707070707070707,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 8,
+      "month_label": "M8",
+      "year_month": "2023-11",
+      "year": 2023,
+      "month": 11,
+      "rows": 197,
+      "positives": 8,
+      "base_rate": 0.04060913705583756,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 9,
+      "month_label": "M9",
+      "year_month": "2023-12",
+      "year": 2023,
+      "month": 12,
+      "rows": 197,
+      "positives": 19,
+      "base_rate": 0.09644670050761421,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 10,
+      "month_label": "M10",
+      "year_month": "2024-01",
+      "year": 2024,
+      "month": 1,
+      "rows": 197,
+      "positives": 64,
+      "base_rate": 0.3248730964467005,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 11,
+      "month_label": "M11",
+      "year_month": "2024-02",
+      "year": 2024,
+      "month": 2,
+      "rows": 197,
+      "positives": 64,
+      "base_rate": 0.3248730964467005,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 12,
+      "month_label": "M12",
+      "year_month": "2024-03",
+      "year": 2024,
+      "month": 3,
+      "rows": 198,
+      "positives": 37,
+      "base_rate": 0.18686868686868688,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 13,
+      "month_label": "M13",
+      "year_month": "2024-04",
+      "year": 2024,
+      "month": 4,
+      "rows": 198,
+      "positives": 61,
+      "base_rate": 0.30808080808080807,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 14,
+      "month_label": "M14",
+      "year_month": "2024-05",
+      "year": 2024,
+      "month": 5,
+      "rows": 198,
+      "positives": 56,
+      "base_rate": 0.2828282828282828,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 15,
+      "month_label": "M15",
+      "year_month": "2024-06",
+      "year": 2024,
+      "month": 6,
+      "rows": 198,
+      "positives": 67,
+      "base_rate": 0.3383838383838384,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 16,
+      "month_label": "M16",
+      "year_month": "2024-07",
+      "year": 2024,
+      "month": 7,
+      "rows": 198,
+      "positives": 31,
+      "base_rate": 0.15656565656565657,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 17,
+      "month_label": "M17",
+      "year_month": "2024-08",
+      "year": 2024,
+      "month": 8,
+      "rows": 198,
+      "positives": 8,
+      "base_rate": 0.04040404040404041,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 18,
+      "month_label": "M18",
+      "year_month": "2024-09",
+      "year": 2024,
+      "month": 9,
+      "rows": 198,
+      "positives": 96,
+      "base_rate": 0.48484848484848486,
+      "is_locked_test": false
+    },
+    {
+      "month_index": 19,
+      "month_label": "M19",
+      "year_month": "2024-10",
+      "year": 2024,
+      "month": 10,
+      "rows": 198,
+      "positives": 27,
+      "base_rate": 0.13636363636363635,
+      "is_locked_test": true
+    },
+    {
+      "month_index": 20,
+      "month_label": "M20",
+      "year_month": "2024-11",
+      "year": 2024,
+      "month": 11,
+      "rows": 198,
+      "positives": 15,
+      "base_rate": 0.07575757575757576,
+      "is_locked_test": true
+    }
+  ]
+}

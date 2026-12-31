@@ -1,0 +1,148 @@
+{
+  "target_version": "v2_self_referential_surge",
+  "target_formula": "garbage_complaints_next_month >= 1.5 * garbage_complaints_3mo_avg AND diff >= 5",
+  "imbalance_handled": true,
+  "scale_pos_weight_used": 3.65359477124183,
+  "data_summary": {
+    "raw_rows": 4752,
+    "filtered_valid_rows": 3956,
+    "train_rows": 3560,
+    "test_rows": 396,
+    "train_period": "Apr 2023 - Sep 2024",
+    "test_period": "Oct 2024 - Nov 2024",
+    "class_distribution_test": {
+      "negative_0": 354,
+      "positive_1": 42
+    }
+  },
+  "features": [
+    "population_density",
+    "road_density_km_per_km2",
+    "commercial_poi_density_per_km2",
+    "waste_facility_density_per_km2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "garbage_complaints",
+    "garbage_complaints_prev_month",
+    "garbage_complaints_3mo_avg",
+    "total_complaints",
+    "resolution_rate",
+    "monthly_rainfall_mm",
+    "monthly_avg_temp_c"
+  ],
+  "target": "is_blackspot_next_month_v2",
+  "metrics": {
+    "random_forest": {
+      "imbalance_handling": "class_weight='balanced'",
+      "roc_auc": 0.6151466236211999,
+      "pr_auc": 0.13894033245824805,
+      "random_pr_auc_baseline": 0.10606060606060606,
+      "at_default_threshold_0_50": {
+        "accuracy": 0.8888888888888888,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp_count": 0,
+        "confusion_matrix": [
+          [
+            352,
+            2
+          ],
+          [
+            42,
+            0
+          ]
+        ]
+      },
+      "at_optimal_f1_threshold": {
+        "threshold": 0.2,
+        "accuracy": 0.5025252525252525,
+        "precision": 0.1461187214611872,
+        "recall": 0.7619047619047619,
+        "f1": 0.24521072796934865,
+        "tp_count": 32,
+        "confusion_matrix": [
+          [
+            167,
+            187
+          ],
+          [
+            10,
+            32
+          ]
+        ]
+      },
+      "feature_importances_sorted": {
+        "garbage_complaints": 0.11430142505351788,
+        "total_complaints": 0.10586251872480995,
+        "garbage_complaints_3mo_avg": 0.09993883987896851,
+        "monthly_avg_temp_c": 0.09000635707348878,
+        "monthly_rainfall_mm": 0.0864915504490426,
+        "garbage_complaints_prev_month": 0.07709866448071163,
+        "population_density": 0.06755227139799726,
+        "commercial_poi_density_per_km2": 0.06377895184657459,
+        "ndvi_mean": 0.06165924716158549,
+        "road_density_km_per_km2": 0.06070167575311198,
+        "ndbi_mean": 0.05912049183235324,
+        "waste_facility_density_per_km2": 0.058306713932123264,
+        "resolution_rate": 0.05518129241571491
+      }
+    },
+    "xgboost": {
+      "imbalance_handling": "scale_pos_weight=3.6536",
+      "roc_auc": 0.518697874630078,
+      "pr_auc": 0.11634600335159737,
+      "random_pr_auc_baseline": 0.10606060606060606,
+      "at_default_threshold_0_50": {
+        "accuracy": 0.8762626262626263,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp_count": 0,
+        "confusion_matrix": [
+          [
+            347,
+            7
+          ],
+          [
+            42,
+            0
+          ]
+        ]
+      },
+      "at_optimal_f1_threshold": {
+        "threshold": 0.0169527605175972,
+        "accuracy": 0.21717171717171718,
+        "precision": 0.11714285714285715,
+        "recall": 0.9761904761904762,
+        "f1": 0.20918367346938777,
+        "tp_count": 41,
+        "confusion_matrix": [
+          [
+            45,
+            309
+          ],
+          [
+            1,
+            41
+          ]
+        ]
+      },
+      "feature_importances_sorted": {
+        "monthly_rainfall_mm": 0.1424793154001236,
+        "garbage_complaints": 0.13079799711704254,
+        "monthly_avg_temp_c": 0.08947660028934479,
+        "garbage_complaints_3mo_avg": 0.07781382650136948,
+        "commercial_poi_density_per_km2": 0.07092994451522827,
+        "total_complaints": 0.06865216046571732,
+        "waste_facility_density_per_km2": 0.06438568979501724,
+        "ndbi_mean": 0.06374616175889969,
+        "ndvi_mean": 0.06265591084957123,
+        "road_density_km_per_km2": 0.06164868175983429,
+        "population_density": 0.06117437407374382,
+        "resolution_rate": 0.055030133575201035,
+        "garbage_complaints_prev_month": 0.05120917782187462
+      }
+    }
+  }
+}

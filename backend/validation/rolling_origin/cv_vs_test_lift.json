@@ -1,0 +1,45 @@
+{
+  "description": "Comparison of base rates, PR-AUC, lift, and ROC-AUC between 3 CV folds and locked test",
+  "windows": [
+    {
+      "window": "CV_Fold_1",
+      "validation_period": "M13-M14 (2024-04 to 2024-05)",
+      "rows": 396,
+      "positives": 117,
+      "base_rate": 0.29545454545454547,
+      "pr_auc": 0.37247263164398725,
+      "lift": 1.2606765994104183,
+      "roc_auc": 0.5914897527800753
+    },
+    {
+      "window": "CV_Fold_2",
+      "validation_period": "M15-M16 (2024-06 to 2024-07)",
+      "rows": 396,
+      "positives": 98,
+      "base_rate": 0.2474747474747475,
+      "pr_auc": 0.32958053325783143,
+      "lift": 1.3317743996949105,
+      "roc_auc": 0.6238186549787701
+    },
+    {
+      "window": "CV_Fold_3",
+      "validation_period": "M17-M18 (2024-08 to 2024-09)",
+      "rows": 396,
+      "positives": 104,
+      "base_rate": 0.26262626262626265,
+      "pr_auc": 0.2930863227983236,
+      "lift": 1.1159825368090013,
+      "roc_auc": 0.5651014225500527
+    },
+    {
+      "window": "Locked_Test",
+      "validation_period": "M19-M20 (Oct 2024 - Nov 2024)",
+      "rows": 396,
+      "positives": 42,
+      "base_rate": 0.10606060606060606,
+      "pr_auc": 0.1194571000970776,
+      "lift": 1.1263098009153032,
+      "roc_auc": 0.539951573849879
+    }
+  ]
+}
